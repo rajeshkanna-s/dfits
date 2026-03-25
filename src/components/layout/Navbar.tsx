@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Dumbbell, Menu, X, Apple, Beef, Sparkles, ShoppingCart, UtensilsCrossed } from "lucide-react";
+import { Dumbbell, Menu, X, Apple, Beef, Sparkles, ShoppingCart, UtensilsCrossed, CheckSquare } from "lucide-react";
 
 const navItems = [
   { to: "/", label: "Workout", icon: Dumbbell },
-  { to: "/morning-routine", label: "Morning Routine", icon: Apple },
-  { to: "/meal-plan", label: "Meal Plan", icon: UtensilsCrossed },
-  { to: "/protein-guide", label: "Protein Guide", icon: Beef },
-  { to: "/skincare", label: "Skin & Hair Care", icon: Sparkles },
-  { to: "/grocery", label: "Grocery List", icon: ShoppingCart },
+  { to: "/morning-routine", label: "Morning", icon: Apple },
+  { to: "/meal-plan", label: "Meals", icon: UtensilsCrossed },
+  { to: "/protein-guide", label: "Protein", icon: Beef },
+  { to: "/skincare", label: "Skincare", icon: Sparkles },
+  { to: "/grocery", label: "Grocery", icon: ShoppingCart },
+  { to: "/actions", label: "Actions", icon: CheckSquare },
 ];
 
 const Navbar = () => {

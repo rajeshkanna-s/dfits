@@ -10,6 +10,7 @@ import ProteinGuide from "./pages/ProteinGuide.tsx";
 import Skincare from "./pages/Skincare.tsx";
 import Grocery from "./pages/Grocery.tsx";
 import MealPlan from "./pages/MealPlan.tsx";
+import ActionTracker from "./pages/ActionTracker.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/skincare" element={<Skincare />} />
           <Route path="/grocery" element={<Grocery />} />
           <Route path="/meal-plan" element={<MealPlan />} />
+          <Route path="/actions" element={<ActionTracker />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

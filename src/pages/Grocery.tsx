@@ -48,15 +48,20 @@ const CategoryCard = ({ title, icon, items, badgeColor }: CategoryProps) => (
 
 const Grocery = () => (
   <div className="min-h-screen bg-background">
-    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-6 sm:space-y-8">
-      <div className="text-center space-y-2">
-        <div className="flex items-center justify-center gap-2">
+    {/* Hero image */}
+    <div className="relative h-40 sm:h-52 overflow-hidden">
+      <img src="/images/grocery-hero.jpg" alt="Grocery List" className="w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+      <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6">
+        <div className="flex items-center gap-2">
           <ShoppingCart className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
-          <h1 className="gym-section-header gym-gradient-text">Grocery List</h1>
+          <h1 className="font-heading text-2xl sm:text-4xl gym-gradient-text">Grocery List</h1>
         </div>
-        <p className="text-muted-foreground text-sm">Weekly shopping essentials</p>
+        <p className="text-muted-foreground text-xs sm:text-sm mt-1">Weekly shopping essentials</p>
       </div>
+    </div>
 
+    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-6 sm:space-y-8">
       <div className="grid gap-6 sm:grid-cols-2">
         <CategoryCard
           title="Fruits"

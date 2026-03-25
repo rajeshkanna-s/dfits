@@ -64,15 +64,20 @@ const MealSection = ({ title, subtitle, icon, items, accentColor }: MealSectionP
 
 const MealPlan = () => (
   <div className="min-h-screen bg-background">
-    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-6 sm:space-y-8">
-      <div className="text-center space-y-2">
-        <div className="flex items-center justify-center gap-2">
+    {/* Hero image */}
+    <div className="relative h-40 sm:h-52 overflow-hidden">
+      <img src="/images/meal-plan-hero.jpg" alt="Meal Plan" className="w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+      <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6">
+        <div className="flex items-center gap-2">
           <UtensilsCrossed className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
-          <h1 className="gym-section-header gym-gradient-text">Meal Plan</h1>
+          <h1 className="font-heading text-2xl sm:text-4xl gym-gradient-text">Meal Plan</h1>
         </div>
-        <p className="text-muted-foreground text-sm">High-protein breakfast & snack options with exact portions</p>
+        <p className="text-muted-foreground text-xs sm:text-sm mt-1">High-protein breakfast & snack options</p>
       </div>
+    </div>
 
+    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-6 sm:space-y-8">
       <MealSection
         title="Breakfast (25–30g Protein)"
         subtitle="Pick 1 option daily"
@@ -80,7 +85,6 @@ const MealPlan = () => (
         items={breakfastItems}
         accentColor="bg-primary/15 text-primary"
       />
-
       <MealSection
         title="Mid-Morning Snack (15–20g Protein)"
         subtitle="Pick 1 option daily between meals"
