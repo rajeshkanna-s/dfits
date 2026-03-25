@@ -1,4 +1,5 @@
 import { Beef } from "lucide-react";
+import PageHero from "@/components/layout/PageHero";
 
 const proteinData = [
   { food: "Chicken (cooked, 100g)", protein: "27", calories: "165" },
@@ -40,38 +41,34 @@ const proteinData = [
 ];
 
 const ProteinGuide = () => (
-  <div className="min-h-screen bg-background">
-    {/* Hero image */}
-    <div className="relative h-40 sm:h-52 overflow-hidden">
-      <img src="/images/protein-hero.jpg" alt="Protein Guide" className="w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-      <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6">
-        <div className="flex items-center gap-2">
-          <Beef className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
-          <h1 className="font-heading text-2xl sm:text-4xl gym-gradient-text">Food Protein Levels</h1>
-        </div>
-        <p className="text-muted-foreground text-xs sm:text-sm mt-1">Quick reference for protein & calorie content</p>
-      </div>
-    </div>
+  <div className="min-h-screen bg-background page-enter">
+    <PageHero
+      title="Food Protein Levels"
+      subtitle="Quick reference for protein & calorie content"
+      image="/images/protein-hero.jpg"
+      icon={<Beef className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />}
+    />
 
     <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-6">
-      <div className="gym-card overflow-hidden">
+      <div className="gym-card overflow-hidden gradient-border">
         <div className="overflow-x-auto">
           <table className="w-full text-left">
             <thead>
-              <tr className="border-b border-border bg-primary/10">
-                <th className="px-3 sm:px-5 py-3 text-xs sm:text-sm font-heading text-primary tracking-wide">#</th>
-                <th className="px-3 sm:px-5 py-3 text-xs sm:text-sm font-heading text-primary tracking-wide">Food Item</th>
-                <th className="px-3 sm:px-5 py-3 text-xs sm:text-sm font-heading text-primary tracking-wide text-right">Protein (g)</th>
-                <th className="px-3 sm:px-5 py-3 text-xs sm:text-sm font-heading text-primary tracking-wide text-right">Calories (kcal)</th>
+              <tr style={{
+                background: 'linear-gradient(135deg, hsl(12 90% 55% / 0.12), hsl(30 100% 55% / 0.08))',
+              }}>
+                <th className="px-3 sm:px-5 py-3.5 text-xs sm:text-sm font-heading text-primary tracking-wide">#</th>
+                <th className="px-3 sm:px-5 py-3.5 text-xs sm:text-sm font-heading text-primary tracking-wide">Food Item</th>
+                <th className="px-3 sm:px-5 py-3.5 text-xs sm:text-sm font-heading text-primary tracking-wide text-right">Protein (g)</th>
+                <th className="px-3 sm:px-5 py-3.5 text-xs sm:text-sm font-heading text-primary tracking-wide text-right">Calories (kcal)</th>
               </tr>
             </thead>
             <tbody>
               {proteinData.map((item, i) => (
                 <tr
                   key={i}
-                  className={`border-b border-border/30 transition-colors hover:bg-secondary/50 ${
-                    i % 2 === 0 ? "bg-card" : "bg-secondary/20"
+                  className={`border-b border-white/[0.03] transition-all duration-300 hover:bg-primary/[0.04] ${
+                    i % 2 === 0 ? "bg-card" : "bg-white/[0.01]"
                   }`}
                 >
                   <td className="px-3 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm text-muted-foreground">{i + 1}</td>

@@ -1,8 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
 
 @layer base {
   :root {
@@ -74,7 +74,7 @@
   }
 }
 
-/* ─── Smooth fade-in animation ─── */
+/* ─── Animations ─── */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -101,6 +101,94 @@
   50% { transform: translateY(-6px); }
 }
 
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes neonPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px hsl(12 90% 55% / 0.3),
+                0 0 15px hsl(12 90% 55% / 0.15),
+                0 0 30px hsl(12 90% 55% / 0.05);
+  }
+  50% {
+    box-shadow: 0 0 10px hsl(12 90% 55% / 0.5),
+                0 0 25px hsl(12 90% 55% / 0.25),
+                0 0 50px hsl(12 90% 55% / 0.1);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-8px) rotate(1deg); }
+  66% { transform: translateY(4px) rotate(-1deg); }
+}
+
+@keyframes orbFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(30px, -20px) scale(1.05); }
+  50% { transform: translate(-10px, 20px) scale(0.95); }
+  75% { transform: translate(-30px, -10px) scale(1.03); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 500px;
+  }
+}
+
+@keyframes underlineGlow {
+  0%, 100% {
+    box-shadow: 0 2px 8px hsl(12 90% 55% / 0.4);
+  }
+  50% {
+    box-shadow: 0 2px 16px hsl(12 90% 55% / 0.7);
+  }
+}
+
+@keyframes iconSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes checkPop {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
 @layer components {
   .gym-gradient-text {
     background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
@@ -109,17 +197,32 @@
     background-clip: text;
   }
 
-  .gym-card {
-    @apply bg-card border border-border rounded-xl overflow-hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  /* ─── Glass card ─── */
+  .glass-card {
+    @apply rounded-xl overflow-hidden;
+    background: hsl(0 0% 8% / 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(0 0% 100% / 0.06);
   }
 
-  /* Only apply hover effects on devices that support hover (non-touch) */
+  /* ─── Premium gym card ─── */
+  .gym-card {
+    @apply bg-card rounded-xl overflow-hidden;
+    border: 1px solid hsl(0 0% 100% / 0.06);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
   @media (hover: hover) {
     .gym-card:hover {
-      transform: translateY(-4px) scale(1.01);
-      box-shadow: 0 8px 40px hsl(12 90% 55% / 0.15), 0 0 20px hsl(30 100% 55% / 0.08);
-      border-color: hsl(12 90% 55% / 0.3);
+      transform: translateY(-6px) scale(1.015);
+      box-shadow:
+        0 12px 40px hsl(12 90% 55% / 0.12),
+        0 0 30px hsl(30 100% 55% / 0.06),
+        inset 0 1px 0 hsl(0 0% 100% / 0.05);
+      border-color: hsl(12 90% 55% / 0.25);
     }
   }
 
@@ -154,7 +257,33 @@
     }
   }
 
-  /* Motivational quote banner */
+  /* ─── Gradient border wrapper ─── */
+  .gradient-border {
+    position: relative;
+    border-radius: 1rem;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, hsl(12 90% 55% / 0.4), hsl(30 100% 55% / 0.2), hsl(280 70% 55% / 0.1));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  @media (hover: hover) {
+    .gradient-border:hover::before {
+      opacity: 1;
+    }
+  }
+
+  /* ─── Motivational quote banner ─── */
   .motivation-banner {
     @apply relative overflow-hidden py-8 sm:py-12;
     background: linear-gradient(135deg, hsl(12 90% 55% / 0.08), hsl(30 100% 55% / 0.05));
@@ -169,15 +298,91 @@
     animation: shimmer 8s linear infinite;
   }
 
-  /* Section fade-in using Intersection Observer */
+  /* ─── Section fade-in ─── */
   .section-animate {
     animation: fadeInUp 0.6s ease both;
   }
 
-  /* Glowing divider */
+  /* ─── Glowing divider ─── */
   .glow-divider {
     height: 2px;
     background: linear-gradient(90deg, transparent, hsl(12 90% 55% / 0.5), hsl(30 100% 55% / 0.3), transparent);
+  }
+
+  /* ─── Nav active underline ─── */
+  .nav-active-line {
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, hsl(12 90% 55%), hsl(30 100% 55%));
+    animation: underlineGlow 2s ease-in-out infinite;
+  }
+
+  /* ─── Animated orb ─── */
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: orbFloat 12s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* ─── Stagger children animation ─── */
+  .stagger-children > * {
+    animation: fadeInUp 0.5s ease both;
+  }
+  .stagger-children > *:nth-child(1) { animation-delay: 0.05s; }
+  .stagger-children > *:nth-child(2) { animation-delay: 0.1s; }
+  .stagger-children > *:nth-child(3) { animation-delay: 0.15s; }
+  .stagger-children > *:nth-child(4) { animation-delay: 0.2s; }
+  .stagger-children > *:nth-child(5) { animation-delay: 0.25s; }
+  .stagger-children > *:nth-child(6) { animation-delay: 0.3s; }
+  .stagger-children > *:nth-child(7) { animation-delay: 0.35s; }
+  .stagger-children > *:nth-child(8) { animation-delay: 0.4s; }
+  .stagger-children > *:nth-child(9) { animation-delay: 0.45s; }
+  .stagger-children > *:nth-child(10) { animation-delay: 0.5s; }
+
+  /* ─── Page enter ─── */
+  .page-enter {
+    animation: fadeInUp 0.4s ease both;
+  }
+
+  /* ─── Icon hover effects ─── */
+  .icon-hover-float {
+    transition: transform 0.3s ease;
+  }
+  @media (hover: hover) {
+    .icon-hover-float:hover {
+      animation: floatBounce 1s ease infinite;
+    }
+  }
+
+  .icon-hover-spin {
+    transition: transform 0.4s ease;
+  }
+  @media (hover: hover) {
+    .icon-hover-spin:hover {
+      transform: rotate(15deg) scale(1.1);
+    }
+  }
+
+  /* ─── Neon progress bar ─── */
+  .progress-glow {
+    box-shadow: 0 0 8px hsl(12 90% 55% / 0.4), 0 0 16px hsl(12 90% 55% / 0.2);
+  }
+
+  /* ─── Mobile menu animation ─── */
+  .mobile-menu-enter {
+    animation: slideDown 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  /* ─── Check animation ─── */
+  .check-pop {
+    animation: checkPop 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 

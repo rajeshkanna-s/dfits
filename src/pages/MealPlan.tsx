@@ -1,61 +1,106 @@
 import { UtensilsCrossed, Coffee, Sun } from "lucide-react";
+import PageHero from "@/components/layout/PageHero";
 
 const breakfastItems = [
-  { meal: "4 Egg Whites + 1 Whole Egg Bhurji", details: "2 Multigrain Rotis (6g) + Mint Chutney", protein: "20g" },
-  { meal: "100g Paneer Stuffed Paratha", details: "1 Cup Greek Yogurt (10g) + 1 Tbsp Almond Butter (4g)", protein: "15g" },
-  { meal: "50g Oats + 1 Scoop Whey Protein", details: "10 Almonds (6g)", protein: "30g" },
-  { meal: "Moong Dal Chilla (2)", details: "1 Cup Curd (4g) + 1 Tbsp Sunflower Seeds (3g)", protein: "15g" },
-  { meal: "Peanut Butter Banana Smoothie", details: "2 Tbsp PB + 1 Scoop Whey + Milk = 25g", protein: "25g" },
-  { meal: "Idli (4) + Sambar (1 Cup)", details: "Coconut Chutney (3g)", protein: "12g" },
+  { meal: "4 Egg Whites + 1 Whole Egg Bhurji", details: "2 Multigrain Rotis (6g) + Mint Chutney", protein: "20g", image: "/images/meals/eggs_sweet_potato.png" },
+  { meal: "100g Paneer Stuffed Paratha", details: "1 Cup Greek Yogurt (10g) + 1 Tbsp Almond Butter (4g)", protein: "15g", image: "/images/meals/oats_meal.png" },
+  { meal: "50g Oats + 1 Scoop Whey Protein", details: "10 Almonds (6g)", protein: "30g", image: "/images/meals/oats_meal.png" },
+  { meal: "Moong Dal Chilla (2)", details: "1 Cup Curd (4g) + 1 Tbsp Sunflower Seeds (3g)", protein: "15g", image: "/images/meals/eggs_sweet_potato.png" },
+  { meal: "Peanut Butter Banana Smoothie", details: "2 Tbsp PB + 1 Scoop Whey + Milk = 25g", protein: "25g", image: "/images/meals/dry_fruits_juice.png" },
+  { meal: "Idli (4) + Sambar (1 Cup)", details: "Coconut Chutney (3g)", protein: "12g", image: "/images/meals/coconut_milk_ginger.png" },
 ];
 
 const snackItems = [
-  { meal: "1 Cup Sprouted Chana Salad", details: "1 Tbsp Chia Seeds (2g)", protein: "12g" },
-  { meal: "Handful of Roasted Chana + Makhana", details: "1 Glass Milk (6g)", protein: "10g" },
-  { meal: "Whey Protein Shake", details: "1 Kiwi (1g)", protein: "25g" },
-  { meal: "100g Greek Yogurt", details: "1 Tbsp Pumpkin Seeds (3g) + Honey", protein: "10g" },
-  { meal: "2 Boiled Eggs", details: "1 Slice Brown Bread (3g)", protein: "12g" },
-  { meal: "Paneer Tikka (100g)", details: "Mint Dip", protein: "18g" },
-  { meal: "Peanut Chikki (1 Piece)", details: "1 Cup Green Tea", protein: "8g" },
-  { meal: "Moong Dal Chivda (50g)", details: "1 Cup Buttermilk (4g)", protein: "12g" },
-  { meal: "Tofu Stir-Fry (100g)", details: "1 Multigrain Toast (3g)", protein: "8g" },
+  { meal: "1 Cup Sprouted Chana Salad", details: "1 Tbsp Chia Seeds (2g)", protein: "12g", image: "/images/meals/carrot_beetroot_juice.png" },
+  { meal: "Handful of Roasted Chana + Makhana", details: "1 Glass Milk (6g)", protein: "10g", image: "/images/meals/dry_ginger_pepper.png" },
+  { meal: "Whey Protein Shake", details: "1 Kiwi (1g)", protein: "25g", image: "/images/meals/dry_fruits_juice.png" },
+  { meal: "100g Greek Yogurt", details: "1 Tbsp Pumpkin Seeds (3g) + Honey", protein: "10g", image: "/images/meals/coconut_milk_ginger.png" },
+  { meal: "2 Boiled Eggs", details: "1 Slice Brown Bread (3g)", protein: "12g", image: "/images/meals/eggs_sweet_potato.png" },
+  { meal: "Paneer Tikka (100g)", details: "Mint Dip", protein: "18g", image: "/images/meals/eggs_sweet_potato.png" },
+  { meal: "Peanut Chikki (1 Piece)", details: "1 Cup Green Tea", protein: "8g", image: "/images/meals/dry_ginger_pepper.png" },
+  { meal: "Moong Dal Chivda (50g)", details: "1 Cup Buttermilk (4g)", protein: "12g", image: "/images/meals/dry_ginger_pepper.png" },
+  { meal: "Tofu Stir-Fry (100g)", details: "1 Multigrain Toast (3g)", protein: "8g", image: "/images/meals/eggs_sweet_potato.png" },
 ];
+
+interface MealItem {
+  meal: string;
+  details: string;
+  protein: string;
+  image: string;
+}
 
 interface MealSectionProps {
   title: string;
   subtitle: string;
   icon: React.ReactNode;
-  items: { meal: string; details: string; protein: string }[];
+  items: MealItem[];
   accentColor: string;
 }
 
-const MealSection = ({ title, subtitle, icon, items, accentColor }: MealSectionProps) => (
-  <div className="gym-card overflow-hidden">
-    <div className="px-4 sm:px-6 py-4 bg-gradient-to-r from-primary/10 to-accent/5 border-b border-border/30">
-      <div className="flex items-center gap-3">
-        {icon}
-        <div>
-          <h2 className="font-heading text-lg sm:text-xl text-foreground tracking-wide">{title}</h2>
-          <p className="text-muted-foreground text-xs">{subtitle}</p>
+const MealSection = ({ title, subtitle, icon, items }: MealSectionProps) => (
+  <div className="space-y-4 sm:space-y-6">
+    <div className="gym-card overflow-hidden">
+      <div className="px-5 py-4 relative overflow-hidden"
+        style={{ background: 'linear-gradient(135deg, hsl(12 90% 55%), hsl(30 100% 55%))' }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent"
+          style={{ backgroundSize: '200% 100%', animation: 'shimmer 4s linear infinite' }}
+        />
+        <div className="relative flex items-center gap-3">
+          <div className="text-white drop-shadow-md">
+            {icon}
+          </div>
+          <div>
+            <h2 className="font-heading text-xl sm:text-2xl text-white tracking-wide">{title}</h2>
+            <p className="text-white/80 text-xs mt-0.5">{subtitle}</p>
+          </div>
         </div>
       </div>
     </div>
-    <div className="p-3 sm:p-5 space-y-3">
+
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 stagger-children">
       {items.map((item, i) => (
-        <div
-          key={i}
-          className="flex items-start gap-3 p-3 sm:p-4 rounded-xl bg-secondary/40 hover:bg-secondary/70 transition-colors"
-        >
-          <span className={`flex-shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs font-bold ${accentColor}`}>
-            {i + 1}
-          </span>
-          <div className="flex-1 min-w-0">
-            <p className="text-foreground text-sm font-semibold">{item.meal}</p>
-            <p className="text-muted-foreground text-xs mt-0.5">{item.details}</p>
+        <div key={i} className="gym-card gradient-border flex flex-col group overflow-hidden">
+          {/* Image taking top half */}
+          <div className="relative h-40 sm:h-48 overflow-hidden bg-secondary/30">
+            <img
+              src={item.image}
+              alt={item.meal}
+              loading="lazy"
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-card via-card/50 to-transparent" />
+            
+            {/* Number badge floating */}
+            <div className="absolute top-3 left-3">
+              <span className="inline-flex items-center justify-center w-8 h-8 rounded-full text-sm font-bold shadow-lg bg-card/80 backdrop-blur border text-foreground">
+                {i + 1}
+              </span>
+            </div>
+
+            {/* Protein badge floating */}
+            <div className="absolute bottom-3 right-3">
+              <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold shadow-lg"
+                style={{
+                  background: 'hsl(12 90% 55%)',
+                  color: 'white',
+                  boxShadow: '0 4px 15px hsl(12 90% 55% / 0.4)',
+                }}
+              >
+                {item.protein} Protein
+              </span>
+            </div>
           </div>
-          <span className="flex-shrink-0 px-2 py-0.5 rounded-md bg-primary/10 text-primary text-[10px] sm:text-xs font-bold border border-primary/10">
-            {item.protein}
-          </span>
+
+          {/* Details below image */}
+          <div className="p-4 sm:p-5 flex-1 flex flex-col justify-center">
+            <h4 className="font-heading text-base sm:text-lg font-semibold text-foreground tracking-wide leading-tight mb-2">
+              {item.meal}
+            </h4>
+            <p className="text-muted-foreground text-xs sm:text-sm">
+              {item.details}
+            </p>
+          </div>
         </div>
       ))}
     </div>
@@ -63,34 +108,28 @@ const MealSection = ({ title, subtitle, icon, items, accentColor }: MealSectionP
 );
 
 const MealPlan = () => (
-  <div className="min-h-screen bg-background">
-    {/* Hero image */}
-    <div className="relative h-40 sm:h-52 overflow-hidden">
-      <img src="/images/meal-plan-hero.jpg" alt="Meal Plan" className="w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-      <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6">
-        <div className="flex items-center gap-2">
-          <UtensilsCrossed className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
-          <h1 className="font-heading text-2xl sm:text-4xl gym-gradient-text">Meal Plan</h1>
-        </div>
-        <p className="text-muted-foreground text-xs sm:text-sm mt-1">High-protein breakfast & snack options</p>
-      </div>
-    </div>
+  <div className="min-h-screen bg-background page-enter">
+    <PageHero
+      title="Meal Plan"
+      subtitle="High-protein breakfast & snack options"
+      image="/images/meal-plan-hero.jpg"
+      icon={<UtensilsCrossed className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />}
+    />
 
-    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-6 sm:space-y-8">
+    <div className="max-w-7xl mx-auto px-4 py-8 sm:py-12 space-y-10 sm:space-y-14">
       <MealSection
-        title="Breakfast (25–30g Protein)"
-        subtitle="Pick 1 option daily"
-        icon={<Coffee className="w-5 h-5 text-primary" />}
+        title="Breakfast"
+        subtitle="25–30g Protein · Pick 1 option daily"
+        icon={<Coffee className="w-6 h-6" />}
         items={breakfastItems}
-        accentColor="bg-primary/15 text-primary"
+        accentColor="text-primary"
       />
       <MealSection
-        title="Mid-Morning Snack (15–20g Protein)"
-        subtitle="Pick 1 option daily between meals"
-        icon={<Sun className="w-5 h-5 text-accent" />}
+        title="Mid-Morning Snack"
+        subtitle="15–20g Protein · Pick 1 option daily between meals"
+        icon={<Sun className="w-6 h-6" />}
         items={snackItems}
-        accentColor="bg-accent/15 text-accent"
+        accentColor="text-accent"
       />
     </div>
   </div>

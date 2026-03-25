@@ -1,4 +1,4 @@
-import { ShieldCheck, Utensils, TrendingUp, Moon, AlertTriangle, Trophy, ArrowRight } from "lucide-react";
+import { ShieldCheck, Utensils, TrendingUp, Moon, AlertTriangle, Trophy } from "lucide-react";
 
 const tips = [
   {
@@ -7,6 +7,7 @@ const tips = [
     desc: "Increase weight every 1–2 weeks or add reps. This is the #1 rule for growth.",
     accent: "text-green-400",
     bg: "bg-green-400/10 border-green-400/15",
+    glow: "0 0 20px hsl(140 60% 50% / 0.1)",
   },
   {
     icon: Utensils,
@@ -14,6 +15,7 @@ const tips = [
     desc: "1.5–2g protein per kg body weight. Reduce sugar & fried food. Add eggs, chicken, paneer, veggies.",
     accent: "text-amber-400",
     bg: "bg-amber-400/10 border-amber-400/15",
+    glow: "0 0 20px hsl(45 90% 55% / 0.1)",
   },
   {
     icon: ShieldCheck,
@@ -21,6 +23,7 @@ const tips = [
     desc: "Spot reduction is NOT possible. Fat loss = cardio + calorie control. Stay consistent.",
     accent: "text-primary",
     bg: "bg-primary/10 border-primary/15",
+    glow: "0 0 20px hsl(12 90% 55% / 0.1)",
   },
   {
     icon: Moon,
@@ -28,6 +31,7 @@ const tips = [
     desc: "8 hours of sleep minimum. Your muscles grow during rest, not during workouts.",
     accent: "text-indigo-400",
     bg: "bg-indigo-400/10 border-indigo-400/15",
+    glow: "0 0 20px hsl(240 60% 60% / 0.1)",
   },
   {
     icon: AlertTriangle,
@@ -35,6 +39,7 @@ const tips = [
     desc: "Use a mat on tile floors. Secure weights tightly. Check bar balance before every set.",
     accent: "text-yellow-400",
     bg: "bg-yellow-400/10 border-yellow-400/15",
+    glow: "0 0 20px hsl(55 90% 55% / 0.1)",
   },
 ];
 
@@ -66,10 +71,14 @@ const TipsSection = () => {
         </div>
 
         {/* Tips grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 mb-12 sm:mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 mb-12 sm:mb-16 stagger-children">
           {tips.map((tip) => (
-            <div key={tip.title} className={`gym-card p-5 sm:p-6 border ${tip.bg}`}>
-              <div className={`inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-xl ${tip.bg} mb-3 sm:mb-4`}>
+            <div
+              key={tip.title}
+              className={`gym-card p-5 sm:p-6 border ${tip.bg} group transition-all duration-300`}
+              style={{ '--hover-glow': tip.glow } as React.CSSProperties}
+            >
+              <div className={`inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-xl ${tip.bg} mb-3 sm:mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}>
                 <tip.icon className={`w-5 h-5 sm:w-6 sm:h-6 ${tip.accent}`} />
               </div>
               <h3 className="font-heading text-lg sm:text-xl text-foreground mb-1.5 sm:mb-2">
@@ -94,22 +103,34 @@ const TipsSection = () => {
         </div>
 
         <div className="relative">
-          {/* Connecting line */}
-          <div className="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-primary/30 via-accent/30 to-green-400/30 -translate-y-1/2 z-0" />
+          {/* Animated connecting line */}
+          <div className="hidden md:block absolute top-1/2 left-0 right-0 h-[2px] -translate-y-1/2 z-0 overflow-hidden">
+            <div className="w-full h-full bg-gradient-to-r from-primary/40 via-accent/40 to-green-400/40"
+              style={{
+                backgroundSize: '200% 100%',
+                animation: 'gradientShift 4s ease infinite',
+              }}
+            />
+          </div>
           
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4 relative z-10">
-            {timeline.map((t, i) => (
-              <div key={t.month} className="gym-card p-4 sm:p-5 text-center relative">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4 relative z-10 stagger-children">
+            {timeline.map((t) => (
+              <div key={t.month} className="gym-card p-4 sm:p-5 text-center relative gradient-border">
                 <span className="text-2xl sm:text-3xl block mb-2">{t.emoji}</span>
-                <div className="inline-block gym-badge bg-primary text-primary-foreground mb-2 sm:mb-3 text-[10px] sm:text-xs">
+                <div className="inline-block gym-badge text-[10px] sm:text-xs mb-2 sm:mb-3"
+                  style={{
+                    background: 'linear-gradient(135deg, hsl(12 90% 55%), hsl(30 100% 55%))',
+                    color: 'white',
+                  }}
+                >
                   {t.month}
                 </div>
                 <p className="text-foreground text-xs sm:text-sm font-medium">{t.result}</p>
-                {/* Progress bar */}
-                <div className="mt-3 h-1 rounded-full bg-muted overflow-hidden">
+                {/* Glowing progress bar */}
+                <div className="mt-3 h-1.5 rounded-full bg-muted overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-primary to-accent"
-                    style={{ width: t.progress }}
+                    className="h-full rounded-full bg-gradient-to-r from-primary to-accent progress-glow"
+                    style={{ width: t.progress, transition: 'width 1s ease' }}
                   />
                 </div>
               </div>

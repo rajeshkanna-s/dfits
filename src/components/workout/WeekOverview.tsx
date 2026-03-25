@@ -1,5 +1,5 @@
 import { weeklyPlan } from "@/data/workoutData";
-import { Dumbbell, Moon } from "lucide-react";
+import { Moon } from "lucide-react";
 
 const dayColorsBg: Record<string, string> = {
   "day-monday": "bg-day-monday/15 border-day-monday/40 hover:border-day-monday hover:bg-day-monday/25",
@@ -30,24 +30,26 @@ const WeekOverview = () => {
   return (
     <section className="py-10 px-3 sm:py-16 sm:px-4 md:px-8 bg-card/30">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-6 sm:mb-10">
+        <div className="text-center mb-6 sm:mb-10 page-enter">
           <h2 className="gym-section-header gym-gradient-text mb-2">Weekly Structure</h2>
           <p className="text-muted-foreground text-xs sm:text-sm">Click any day to jump to its workout</p>
         </div>
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-7 lg:gap-3">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-7 lg:gap-3 stagger-children">
           {weeklyPlan.map((day) => (
             <button
               key={day.day}
               onClick={() => scrollToDay(day.day)}
-              className={`rounded-xl border p-3 sm:p-4 text-center transition-all duration-300 cursor-pointer ${dayColorsBg[day.colorClass]}`}
+              className={`rounded-xl border p-3 sm:p-4 text-center transition-all duration-300 cursor-pointer group ${dayColorsBg[day.colorClass]}`}
             >
-              <span className="text-lg sm:text-xl block mb-1">{dayEmoji[day.colorClass]}</span>
+              <span className="text-lg sm:text-xl block mb-1 transition-transform duration-300 group-hover:scale-125 inline-block">
+                {dayEmoji[day.colorClass]}
+              </span>
               <p className="font-heading text-base sm:text-lg font-semibold text-foreground">{day.label}</p>
               <p className="text-muted-foreground text-[10px] sm:text-xs mt-0.5 sm:mt-1 leading-tight">{day.focus}</p>
             </button>
           ))}
-          <div className="rounded-xl border border-border/40 bg-muted/20 p-3 sm:p-4 text-center transition-all duration-300 hover:bg-muted/30">
-            <Moon className="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1 text-indigo-400" />
+          <div className="rounded-xl border border-border/40 bg-muted/20 p-3 sm:p-4 text-center transition-all duration-300 hover:bg-muted/30 group">
+            <Moon className="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1 text-indigo-400 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" />
             <p className="font-heading text-base sm:text-lg font-semibold text-foreground">SUN</p>
             <p className="text-muted-foreground text-[10px] sm:text-xs mt-0.5 sm:mt-1">Rest & Recover</p>
           </div>

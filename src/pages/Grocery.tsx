@@ -1,4 +1,5 @@
 import { ShoppingCart, Apple, Carrot, Package } from "lucide-react";
+import PageHero from "@/components/layout/PageHero";
 
 const fruits = [
   "Pomegranate", "Watermelon", "Lemon", "Banana", "Amla",
@@ -28,16 +29,19 @@ interface CategoryProps {
 }
 
 const CategoryCard = ({ title, icon, items, badgeColor }: CategoryProps) => (
-  <div className="gym-card p-4 sm:p-6">
+  <div className="gym-card p-4 sm:p-6 gradient-border">
     <div className="flex items-center gap-3 mb-4">
-      {icon}
+      <div className="transition-transform duration-300 hover:scale-110 hover:rotate-6">
+        {icon}
+      </div>
       <h2 className="font-heading text-lg sm:text-xl text-foreground">{title}</h2>
     </div>
     <div className="flex flex-wrap gap-2">
       {items.map((item, i) => (
         <span
           key={i}
-          className={`px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border ${badgeColor}`}
+          className={`px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border transition-all duration-300 hover:scale-105 hover:-translate-y-0.5 cursor-default ${badgeColor}`}
+          style={{ animationDelay: `${i * 0.05}s` }}
         >
           {item}
         </span>
@@ -47,22 +51,16 @@ const CategoryCard = ({ title, icon, items, badgeColor }: CategoryProps) => (
 );
 
 const Grocery = () => (
-  <div className="min-h-screen bg-background">
-    {/* Hero image */}
-    <div className="relative h-40 sm:h-52 overflow-hidden">
-      <img src="/images/grocery-hero.jpg" alt="Grocery List" className="w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
-      <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6">
-        <div className="flex items-center gap-2">
-          <ShoppingCart className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
-          <h1 className="font-heading text-2xl sm:text-4xl gym-gradient-text">Grocery List</h1>
-        </div>
-        <p className="text-muted-foreground text-xs sm:text-sm mt-1">Weekly shopping essentials</p>
-      </div>
-    </div>
+  <div className="min-h-screen bg-background page-enter">
+    <PageHero
+      title="Grocery List"
+      subtitle="Weekly shopping essentials"
+      image="/images/grocery-hero.jpg"
+      icon={<ShoppingCart className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />}
+    />
 
     <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-6 sm:space-y-8">
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2 stagger-children">
         <CategoryCard
           title="Fruits"
           icon={<Apple className="w-5 h-5 text-primary" />}

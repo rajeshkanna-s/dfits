@@ -42,9 +42,12 @@ const DaySection = ({ plan }: DaySectionProps) => {
       <div className="max-w-7xl mx-auto">
         {/* Day header with gradient background */}
         <div className={`relative rounded-2xl p-4 sm:p-6 mb-6 sm:mb-10 bg-gradient-to-r ${dayGradients[plan.colorClass]} border ${dayBorders[plan.colorClass]} overflow-hidden`}>
+          {/* Animated gradient underline */}
+          <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+
           <div className="relative flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-5">
             <span className={`day-pill ${dayColors[plan.colorClass]} text-foreground shadow-lg`}>
-              <Dumbbell className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <Dumbbell className="w-3.5 h-3.5 sm:w-4 sm:h-4 icon-hover-float" />
               {plan.label}
             </span>
             <div>
@@ -71,7 +74,15 @@ const DaySection = ({ plan }: DaySectionProps) => {
             <div className="flex items-center gap-3 mb-4 sm:mb-6">
               <h3 className="font-heading text-xl sm:text-2xl text-foreground">{section.title}</h3>
               <div className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
-              <span className="gym-badge bg-primary/10 text-primary border border-primary/15">{section.duration}</span>
+              <span className="gym-badge border"
+                style={{
+                  background: 'hsl(12 90% 55% / 0.1)',
+                  color: 'hsl(12 90% 55%)',
+                  borderColor: 'hsl(12 90% 55% / 0.2)',
+                }}
+              >
+                {section.duration}
+              </span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
               {section.exercises.map((ex, i) => (

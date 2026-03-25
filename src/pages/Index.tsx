@@ -68,15 +68,22 @@ const Index = () => {
       <TipsSection />
 
       {/* Premium Footer */}
-      <footer className="relative py-10 sm:py-14 border-t border-border/30 overflow-hidden">
+      <footer className="relative py-10 sm:py-14 overflow-hidden">
+        {/* Gradient border top */}
+        <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+
         {/* Subtle gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/3 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary/[0.03] to-transparent" />
+
+        {/* Floating particles */}
+        <div className="hero-orb w-32 h-32 -bottom-10 left-[20%] bg-primary/5" style={{ animationDelay: "0s" }} />
+        <div className="hero-orb w-24 h-24 -top-5 right-[15%] bg-accent/5" style={{ animationDelay: "-6s" }} />
         
         <div className="relative max-w-4xl mx-auto text-center px-4">
-          <div className="flex items-center justify-center gap-2 mb-3">
-            <Dumbbell className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
-            <span className="font-heading text-lg sm:text-xl gym-gradient-text">
-              Daily Workout
+          <div className="flex items-center justify-center gap-2 mb-3 group cursor-default">
+            <Dumbbell className="w-5 h-5 sm:w-6 sm:h-6 text-primary transition-transform duration-300 group-hover:rotate-12" />
+            <span className="font-heading text-lg sm:text-xl gym-gradient-text font-bold tracking-wider">
+              FitLife 360
             </span>
           </div>
           <p className="text-foreground/60 text-xs sm:text-sm mb-4 max-w-md mx-auto">
@@ -84,15 +91,15 @@ const Index = () => {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-[10px] sm:text-xs text-muted-foreground">
             <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
+              <span className="w-1.5 h-1.5 rounded-full bg-green-400 shadow-[0_0_6px_hsl(140_60%_45%/0.5)]" />
               Progressive Overload
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_6px_hsl(12_90%_55%/0.5)]" />
               Nutrition Focus
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+              <span className="w-1.5 h-1.5 rounded-full bg-accent shadow-[0_0_6px_hsl(30_100%_55%/0.5)]" />
               Rest & Recovery
             </span>
           </div>
