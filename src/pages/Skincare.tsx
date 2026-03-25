@@ -52,19 +52,23 @@ const RoutineCard = ({ title, icon, items, gradient }: RoutineCardProps) => (
 
 const Skincare = () => (
   <div className="min-h-screen bg-background">
-    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-6 sm:space-y-8">
-      <div className="text-center space-y-2">
-        <h1 className="gym-section-header gym-gradient-text">Skin & Hair Care</h1>
-        <p className="text-muted-foreground text-sm sm:text-base">Daily & weekly grooming routine</p>
+    {/* Hero image */}
+    <div className="relative h-40 sm:h-52 overflow-hidden">
+      <img src="/images/skincare-hero.jpg" alt="Skincare" className="w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+      <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6">
+        <h1 className="font-heading text-2xl sm:text-4xl gym-gradient-text">Skin & Hair Care</h1>
+        <p className="text-muted-foreground text-xs sm:text-sm mt-1">Daily & weekly grooming routine</p>
       </div>
+    </div>
 
+    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-6 sm:space-y-8">
       <RoutineCard
         title="Face Care"
         icon={<Sparkles className="w-6 h-6 text-primary-foreground" />}
         items={faceCare}
         gradient="bg-gradient-to-r from-primary to-accent"
       />
-
       <RoutineCard
         title="Hair Care"
         icon={<Scissors className="w-6 h-6 text-primary-foreground" />}

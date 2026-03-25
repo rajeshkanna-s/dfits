@@ -41,15 +41,20 @@ const proteinData = [
 
 const ProteinGuide = () => (
   <div className="min-h-screen bg-background">
-    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-6">
-      <div className="text-center space-y-2">
-        <div className="flex items-center justify-center gap-2">
+    {/* Hero image */}
+    <div className="relative h-40 sm:h-52 overflow-hidden">
+      <img src="/images/protein-hero.jpg" alt="Protein Guide" className="w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+      <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6">
+        <div className="flex items-center gap-2">
           <Beef className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
-          <h1 className="gym-section-header gym-gradient-text">Food Protein Levels</h1>
+          <h1 className="font-heading text-2xl sm:text-4xl gym-gradient-text">Food Protein Levels</h1>
         </div>
-        <p className="text-muted-foreground text-sm">Quick reference for protein & calorie content</p>
+        <p className="text-muted-foreground text-xs sm:text-sm mt-1">Quick reference for protein & calorie content</p>
       </div>
+    </div>
 
+    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-6">
       <div className="gym-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left">

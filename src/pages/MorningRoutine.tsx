@@ -78,12 +78,17 @@ const ListSection = ({ title, icon, items, color }: SectionProps) => (
 
 const MorningRoutine = () => (
   <div className="min-h-screen bg-background">
-    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-6 sm:space-y-8">
-      <div className="text-center space-y-2">
-        <h1 className="gym-section-header gym-gradient-text">Morning Routine</h1>
-        <p className="text-muted-foreground text-sm sm:text-base">Daily juices, face packs, hair packs & breakfast</p>
+    {/* Hero image */}
+    <div className="relative h-40 sm:h-52 overflow-hidden">
+      <img src="/images/morning-routine-hero.jpg" alt="Morning Routine" className="w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+      <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6">
+        <h1 className="font-heading text-2xl sm:text-4xl gym-gradient-text">Morning Routine</h1>
+        <p className="text-muted-foreground text-xs sm:text-sm mt-1">Daily juices, face packs, hair packs & breakfast</p>
       </div>
+    </div>
 
+    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12 space-y-6 sm:space-y-8">
       <ListSection
         title="Morning Juices (Pick 1 Daily)"
         icon={<Apple className="w-5 h-5 text-primary-foreground" />}
