@@ -189,6 +189,27 @@
   100% { transform: scale(1); }
 }
 
+@keyframes countdownPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes finishFlash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes timerFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @layer components {
   .gym-gradient-text {
     background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
@@ -383,6 +404,292 @@
   /* ─── Check animation ─── */
   .check-pop {
     animation: checkPop 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ═══════════════════════════════════════════════
+     Timer Trigger Button (on exercise card)
+     ═══════════════════════════════════════════════ */
+  .timer-trigger-btn {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md text-[9px] sm:text-xs font-semibold tracking-wide cursor-pointer;
+    background: linear-gradient(135deg, hsl(12 90% 55% / 0.15), hsl(30 100% 55% / 0.15));
+    color: hsl(30 100% 65%);
+    border: 1px solid hsl(12 90% 55% / 0.3);
+    transition: all 0.25s ease;
+  }
+  @media (hover: hover) {
+    .timer-trigger-btn:hover {
+      background: linear-gradient(135deg, hsl(12 90% 55% / 0.3), hsl(30 100% 55% / 0.3));
+      border-color: hsl(12 90% 55% / 0.5);
+      box-shadow: 0 0 12px hsl(12 90% 55% / 0.2);
+      transform: scale(1.05);
+    }
+  }
+  .timer-trigger-btn:active {
+    transform: scale(0.96);
+  }
+
+  /* ═══════════════════════════════════════════════
+     Fullscreen Timer Popup
+     ═══════════════════════════════════════════════ */
+  .timer-popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: hsl(0 0% 0% / 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    animation: timerFadeIn 0.3s ease both;
+  }
+
+  .timer-popup-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+    height: 100%;
+    padding: 2rem 1.5rem;
+    position: relative;
+  }
+
+  /* Close button */
+  .timer-close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: hsl(0 0% 15%);
+    color: hsl(0 0% 70%);
+    border: 1px solid hsl(0 0% 20%);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .timer-close-btn:hover {
+      background: hsl(0 75% 50%);
+      color: white;
+      border-color: hsl(0 75% 50%);
+      box-shadow: 0 0 20px hsl(0 75% 50% / 0.3);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .timer-close-btn {
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 52px;
+      height: 52px;
+    }
+  }
+
+  /* Exercise name */
+  .timer-exercise-name {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: hsl(0 0% 80%);
+    text-align: center;
+    padding: 0 3rem;
+    line-height: 1.3;
+  }
+  @media (min-width: 640px) {
+    .timer-exercise-name {
+      font-size: 1.5rem;
+    }
+  }
+
+  /* Circular ring wrapper */
+  .timer-ring-wrapper {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    flex-shrink: 0;
+  }
+  @media (min-width: 640px) {
+    .timer-ring-wrapper {
+      width: 320px;
+      height: 320px;
+    }
+  }
+
+  .timer-ring-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 20px hsl(12 90% 55% / 0.15));
+  }
+
+  .timer-ring-progress {
+    transition: stroke-dashoffset 0.4s ease;
+  }
+
+  /* Center display */
+  .timer-center-display {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+
+  .timer-digits {
+    font-family: 'Oswald', sans-serif;
+    font-size: 4rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    background: linear-gradient(135deg, hsl(0 0% 95%), hsl(0 0% 75%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.3s ease;
+  }
+  @media (min-width: 640px) {
+    .timer-digits {
+      font-size: 5rem;
+    }
+  }
+
+  .timer-digits-warning {
+    background: linear-gradient(135deg, hsl(0 85% 60%), hsl(30 100% 55%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: countdownPulse 0.6s ease infinite;
+  }
+
+  .timer-digits-finished {
+    background: linear-gradient(135deg, hsl(140 70% 50%), hsl(160 70% 45%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: finishFlash 0.8s ease infinite;
+  }
+
+  .timer-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: hsl(0 0% 45%);
+  }
+  @media (min-width: 640px) {
+    .timer-label {
+      font-size: 0.8rem;
+    }
+  }
+
+  /* Controls */
+  .timer-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .timer-btn-secondary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: hsl(0 0% 12%);
+    color: hsl(0 0% 60%);
+    border: 1px solid hsl(0 0% 18%);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  @media (hover: hover) {
+    .timer-btn-secondary:hover {
+      background: hsl(0 0% 18%);
+      color: hsl(0 0% 90%);
+      border-color: hsl(0 0% 25%);
+    }
+  }
+  .timer-btn-secondary:active {
+    transform: scale(0.92);
+  }
+
+  .timer-btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, hsl(12 90% 55%), hsl(30 100% 55%));
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 25px hsl(12 90% 55% / 0.35),
+                0 0 40px hsl(12 90% 55% / 0.15);
+    transition: all 0.25s ease;
+  }
+  @media (hover: hover) {
+    .timer-btn-primary:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 35px hsl(12 90% 55% / 0.5),
+                  0 0 60px hsl(12 90% 55% / 0.2);
+    }
+  }
+  .timer-btn-primary:active {
+    transform: scale(0.94);
+  }
+
+  .timer-btn-finished {
+    background: linear-gradient(135deg, hsl(140 70% 45%), hsl(160 70% 40%));
+    box-shadow: 0 4px 25px hsl(140 70% 45% / 0.35),
+                0 0 40px hsl(140 70% 45% / 0.15);
+  }
+
+  @media (min-width: 640px) {
+    .timer-btn-secondary {
+      width: 60px;
+      height: 60px;
+    }
+    .timer-btn-primary {
+      width: 84px;
+      height: 84px;
+    }
+  }
+
+  /* Keyboard hint */
+  .timer-hint {
+    font-size: 0.7rem;
+    color: hsl(0 0% 35%);
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+  .timer-hint kbd {
+    display: inline-block;
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+    background: hsl(0 0% 15%);
+    border: 1px solid hsl(0 0% 22%);
+    color: hsl(0 0% 55%);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    margin: 0 0.15em;
+  }
+
+  @media (max-width: 380px) {
+    .timer-hint {
+      display: none;
+    }
   }
 }
 
